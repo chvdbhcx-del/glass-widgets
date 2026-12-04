@@ -13,7 +13,7 @@ use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, Ordering};
 
 /// The Gumroad product (Settings of the product -> "product_id"); one product for Pill and Glass Widgets.
-pub const GUMROAD_PRODUCT_ID: &str = "";
+pub const GUMROAD_PRODUCT_ID: &str = "sv3FFsMHpSlxUxh836aTPQ==";
 /// Where people buy a key (opened from the tray menu and the "Pro" prompt).
 pub const BUY_URL: &str = "https://chvdbox.gumroad.com/l/widgets-pro";
 const VERIFY_URL: &str = "https://api.gumroad.com/v2/licenses/verify";
