@@ -478,7 +478,8 @@ impl Ui {
                 }
                 cx.text(it.title, self.t(def.name.0, def.name.1), Style::new(12.5, 600).center().ellipsis(), TEXT);
                 cx.clip(it.desc);
-                cx.text(it.desc, self.t(def.desc.0, def.desc.1), Style::new(11.5, 400).center().wrap(), DIM);
+                let desc = if crate::pro::is_pro_widget(def.type_id) && !crate::pro::active() { format!("PRO · {}", self.t(def.desc.0, def.desc.1)) } else { self.t(def.desc.0, def.desc.1).to_string() };
+                cx.text(it.desc, &desc, Style::new(11.5, 400).center().wrap(), DIM);
                 cx.pop_clip();
                 });
             }

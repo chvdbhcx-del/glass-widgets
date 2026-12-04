@@ -31,6 +31,10 @@ pub enum TrayCmd {
     SceneProgram(usize, usize),
     SceneTyped(usize),
     SceneTime(usize),
+    /// "Enter Pro key…": a Gumroad license key unlocks the Pro widgets (with Pro on: a thank-you toast)
+    Pro,
+    /// "Buy Glass Widgets Pro": the Gumroad page in the browser
+    BuyPro,
     Quit,
 }
 
@@ -53,6 +57,8 @@ pub struct MenuState {
     pub scene_programs: Vec<String>,
     /// the rule whose profile is on screen (index into `scene_rules`): it gets a check mark
     pub scene_active: Option<usize>,
+    /// a Pro license is active (check mark on the Pro item, no "Buy" item)
+    pub pro: bool,
 }
 
 /// The id of the broadcast Explorer sends after it (re)creates the taskbar: the icon must be added again.
@@ -101,6 +107,8 @@ const C_MONITORS: usize = 9;
 const C_SCENES: usize = 10;
 /// the "Language" submenu entry of the main menu (a popup)
 const C_LANG: usize = 11;
+const C_PRO: usize = 12;
+const C_BUY_PRO: usize = 13;
 /// + `LangPref::index`
 const C_LANG_PREF: usize = 300;
 /// + the index of the profile; at most `MAX_PROFILES` are listed
@@ -223,10 +231,15 @@ pub unsafe fn run_menu(hwnd: HWND, st: &MenuState, foreground: impl Fn(HWND)) ->
         (0, Vec::new(), false),
         (C_AUTOSTART, t("Запускать вместе с Windows", "Start with Windows"), st.autostart),
         (0, Vec::new(), false),
+        (C_PRO, if st.pro { t("Glass Widgets Pro активен", "Glass Widgets Pro is active") } else { t("Ввести ключ Pro…", "Enter Pro key…") }, st.pro),
+        (C_BUY_PRO, t("Купить Glass Widgets Pro", "Buy Glass Widgets Pro"), false),
+        (0, Vec::new(), false),
         (C_QUIT, t("Выход", "Quit"), false),
     ];
     for (id, label, checked) in &items {
-        if *id == 0 {
+        if *id == C_BUY_PRO && st.pro {
+            continue;
+        } else if *id == 0 {
             let _ = AppendMenuW(menu, MF_SEPARATOR, 0, PCWSTR::null());
         } else if *id == C_LAYOUTS {
             if let Some(sub) = layouts {
@@ -263,6 +276,8 @@ pub unsafe fn run_menu(hwnd: HWND, st: &MenuState, foreground: impl Fn(HWND)) ->
         C_AUTOSTART => TrayCmd::ToggleAutostart,
         C_SAVE_PROFILE => TrayCmd::SaveProfile,
         C_DELETE_PROFILE => TrayCmd::DeleteProfile,
+        C_PRO => TrayCmd::Pro,
+        C_BUY_PRO => TrayCmd::BuyPro,
         C_QUIT => TrayCmd::Quit,
         c if (C_PROFILE..C_PROFILE + MAX_PROFILES).contains(&c) => TrayCmd::Profile(c - C_PROFILE),
         c if (C_LANG_PREF..C_LANG_PREF + 3).contains(&c) => TrayCmd::Language(crate::i18n::LangPref::from_index(c - C_LANG_PREF)),

@@ -89,6 +89,13 @@ Cards snap to a grid, can be dragged, resized from the right-click menu and merg
 
 *Text prompts and context menus are drawn by the app itself in the same glass look.*
 
+## Glass Widgets Pro
+
+Most widgets are free. Seven are **Pro**: Agents, Processes, Crypto, Ping, Disk health, Downloads and Photos. In the gallery they are
+marked `PRO`; picking one without a key asks for it. Buy a key on [Gumroad](https://chvdbox.gumroad.com/l/widgets-pro) (one key
+also unlocks Pill Pro), then tray menu → *Enter Pro key…*. The key is checked once at `api.gumroad.com` (and re-checked every 30 days
+in the background; a network error never turns Pro off). Pro cards that are already on your desk keep working without a key.
+
 ## Install
 
 Download `GlassWidgets_<version>_x64-setup.exe` from the [releases page](../../releases/latest) and run it. It installs per user (no
@@ -163,6 +170,7 @@ Measured on a desktop with a video wallpaper:
   everything else work offline. A card that is only a gallery preview never connects: previews use built-in sample data.
 - The update check runs only when you press "Check for updates" or turn on `checkUpdates` (off by default); an installer is downloaded only after you press "Update now".
 - The equalizer of the **Music** card (M) analyses the system output audio locally, only while the card is on screen and playing; the sound is never stored or sent (turn it off with `"eq_audio": false` in the card's `cfg`).
+- A Pro license key is sent only to `api.gumroad.com`, when you enter it and once every 30 days after that.
 - Everything is stored locally in `%APPDATA%\macshell\`.
 
 ## Settings file

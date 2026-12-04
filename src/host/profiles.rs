@@ -156,3 +156,37 @@ impl App {
         }
     }
 }
+
+impl App {
+    /// Tray "Enter Pro key…", or a Pro widget picked in the gallery without a license: ask for the Gumroad key on a worker thread (the
+    /// prompt has its own message loop), check it there and post `WM_PRO_RESULT` with the message to show. With Pro on: only a toast.
+    pub(super) unsafe fn ask_pro_key(&mut self, from_gallery: bool) {
+        let lang = self.ui.lang;
+        if crate::pro::active() {
+            return self.notify(lang.pick("Glass Widgets Pro активен. Спасибо!", "Glass Widgets Pro is active. Thank you!").to_string());
+        }
+        if from_gallery {
+            self.notify(lang.pick("Это Pro-виджет: нужен ключ Glass Widgets Pro (меню в трее → «Купить»)", "This is a Pro widget: it needs a Glass Widgets Pro key (tray menu → Buy)").to_string());
+        }
+        let hwnd = self.hwnd.0 as isize;
+        let _ = std::thread::Builder::new().name("pro-key".into()).spawn(move || {
+            let mut o = crate::input::PromptOpts::new(lang.pick("Ключ Glass Widgets Pro (из письма Gumroad)", "Glass Widgets Pro key (from the Gumroad email)"), "", false);
+            (o.placeholder, o.ok_label, o.lang) = ("XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX".to_string(), lang.pick("Активировать", "Activate").to_string(), lang);
+            let Some(key) = crate::input::prompt_ex(o) else { return };
+            let msg = match crate::pro::activate(&key) {
+                Ok(_) => lang.pick("Pro активирован. Спасибо за поддержку!", "Pro activated. Thank you for the support!").to_string(),
+                Err(e) => format!("{}: {e}", lang.pick("Ключ не принят", "Key not accepted")),
+            };
+            if let Ok(mut g) = PRO_RESULT.lock() {
+                *g = Some(msg);
+                let _ = PostMessageW(HWND(hwnd as *mut _), WM_PRO_RESULT, WPARAM(0), LPARAM(0));
+            }
+        });
+    }
+
+    /// The license check finished: show its message.
+    pub(super) unsafe fn pro_result(&mut self) {
+        let Some(msg) = PRO_RESULT.lock().ok().and_then(|mut g| g.take()) else { return };
+        self.notify(msg);
+    }
+}

@@ -33,6 +33,7 @@ mod layout;
 mod liquid;
 mod menu;
 mod net;
+mod pro;
 mod prompt;
 mod registry;
 mod scenes;
@@ -282,6 +283,7 @@ fn main() {
                 }
                 std::mem::forget(h); // held until the process ends
             }
+            pro::recheck_in_background();
         }
         host::run(host::Opts { appearance: a.appearance, fps: a.fps.unwrap_or(30), bench: a.bench, scale: a.scale, no_config: a.no_config, time: a.time, no_hotkeys: a.no_hotkeys })
     };

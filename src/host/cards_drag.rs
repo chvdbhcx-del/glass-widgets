@@ -30,6 +30,9 @@ impl App {
 
     pub(super) unsafe fn drag_from_preview(&mut self, k: usize, x: i32, y: i32) {
         let Some((def, size)) = self.ui.item(k) else { return };
+        if !crate::pro::allowed(def.type_id) {
+            return self.ask_pro_key(true);
+        }
         if self.scene.len() >= MAX_CARDS {
             return self.show_toast(self.ui.lang.pick("Слишком много виджетов", "Too many widgets").to_string());
         }
@@ -131,6 +134,9 @@ impl App {
     /// Gallery click / drop: a new card at (want) or the first free cell.
     pub(super) unsafe fn add_widget(&mut self, type_id: &str, size: Size, want: Option<(i32, i32)>) {
         let Some(def) = crate::registry::global().get(type_id) else { return };
+        if !crate::pro::allowed(def.type_id) {
+            return self.ask_pro_key(true);
+        }
         let occ = self.occupied(None);
         let (c0, r0) = want.unwrap_or((0, 0));
         let Some(p) = grid::find_free(&self.dims, &occ, size, c0, r0) else {

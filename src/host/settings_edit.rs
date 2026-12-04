@@ -20,7 +20,7 @@ impl App {
         if let Ok(mut g) = scene::SCENE_PROGRAMS.lock() {
             g.clone_from(&scene_programs);
         }
-        tray::MenuState { lang: self.ui.lang, lang_pref: self.ui.lang_pref, editing: self.editing, hidden: self.user_hidden, autostart: crate::autostart::enabled(), profiles, active, monitors, monitor, scene_rules: self.scene_menu_lines(), scene_programs, scene_active: self.scenes.applied_rule().and_then(|a| self.scene_rules.iter().position(|r| r == a)) }
+        tray::MenuState { lang: self.ui.lang, lang_pref: self.ui.lang_pref, editing: self.editing, hidden: self.user_hidden, autostart: crate::autostart::enabled(), profiles, active, monitors, monitor, scene_rules: self.scene_menu_lines(), scene_programs, scene_active: self.scenes.applied_rule().and_then(|a| self.scene_rules.iter().position(|r| r == a)), pro: crate::pro::active() }
     }
 
     /// A tray click / menu choice.
@@ -57,6 +57,8 @@ impl App {
             TrayCmd::SceneProgram(prog, prof) => self.scene_add_program(prog, prof),
             TrayCmd::SceneTyped(prof) => self.ask_scene_text(false, prof),
             TrayCmd::SceneTime(prof) => self.ask_scene_text(true, prof),
+            TrayCmd::Pro => self.ask_pro_key(false),
+            TrayCmd::BuyPro => crate::sys::perform(&crate::sys::Action::Open(crate::pro::BUY_URL.to_string())),
             TrayCmd::Quit => {
                 let _ = DestroyWindow(self.hwnd);
             }
