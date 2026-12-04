@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.9.0] - 2026-12-04
+
+### Added
+- Glass Widgets Pro: Agents, Processes, Crypto, Ping, Disk health, Downloads and Photos need a Gumroad license key to be added from the gallery (marked `PRO` there). Tray menu: *Enter Pro key…* and *Buy Glass Widgets Pro*. The key is checked once at `api.gumroad.com` and stored in `%APPDATA%\macshell\pro.json`; one key works in Pill too. Cards already on the desk keep working.
+
 ## [0.8.2] - 2026-11-16
 
 ### Fixed

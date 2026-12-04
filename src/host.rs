@@ -73,6 +73,9 @@ const PROFILE_NAME_MAX: usize = 40;
 const WM_CLICK_CUSTOM: u32 = WM_APP + 22;
 static CLICK_CUSTOM: std::sync::Mutex<Option<(usize, String)>> = std::sync::Mutex::new(None);
 static PROFILE_NAME: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
+/// posted by the Pro key prompt thread when the license check finished (the message to show waits in `PRO_RESULT`)
+const WM_PRO_RESULT: u32 = WM_APP + 24;
+static PRO_RESULT: std::sync::Mutex<Option<String>> = std::sync::Mutex::new(None);
 const T_HIT: usize = 1;
 const T_GUARD: usize = 2;
 const T_TICK: usize = 3;
@@ -845,6 +848,10 @@ unsafe extern "system" fn wndproc(hwnd: HWND, msg: u32, wp: WPARAM, lp: LPARAM) 
         }
         WM_PROFILE_NAME => {
             with_app(|app| app.profile_named());
+            LRESULT(0)
+        }
+        WM_PRO_RESULT => {
+            with_app(|app| app.pro_result());
             LRESULT(0)
         }
         WM_SCENE_TEXT => {

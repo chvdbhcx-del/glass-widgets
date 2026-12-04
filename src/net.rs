@@ -119,6 +119,61 @@ fn download_once(url: &str, dest: &std::path::Path, cap: u64, progress: &mut dyn
     }
 }
 
+/// ONE HTTPS POST of a form (`application/x-www-form-urlencoded`) to `url`, redirects NOT followed. Returns (status, body); the body is
+/// read for every status (the Gumroad license API answers 404 with a JSON reason). Used only by `pro.rs`.
+pub fn http_post_form(url: &str, form: &str, timeout_ms: i32, max_bytes: usize) -> Result<(u32, Vec<u8>), String> {
+    let (https, host, port, path) = split(url).ok_or("bad url")?;
+    if !https {
+        return Err("https only".into());
+    }
+    unsafe {
+        let ses = WinHttpOpen(w!("GlassWidgets"), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, PCWSTR::null(), PCWSTR::null(), 0);
+        if ses.is_null() {
+            return Err("WinHttpOpen failed".into());
+        }
+        let _ = WinHttpSetTimeouts(ses, timeout_ms, timeout_ms, timeout_ms, timeout_ms);
+        let (h, p) = (wide(&host), wide(&path));
+        let con = WinHttpConnect(ses, PCWSTR(h.as_ptr()), port, 0);
+        let req = if con.is_null() { std::ptr::null_mut() } else { WinHttpOpenRequest(con, w!("POST"), PCWSTR(p.as_ptr()), PCWSTR::null(), PCWSTR::null(), std::ptr::null(), WINHTTP_FLAG_SECURE) };
+        let out = (|| -> Result<(u32, Vec<u8>), String> {
+            if req.is_null() {
+                return Err("connect failed".into());
+            }
+            let never = WINHTTP_OPTION_REDIRECT_POLICY_NEVER.to_ne_bytes();
+            let _ = WinHttpSetOption(Some(req as *const c_void), WINHTTP_OPTION_REDIRECT_POLICY, Some(&never));
+            let hdr = wide("Content-Type: application/x-www-form-urlencoded\r\n");
+            let body = form.as_bytes();
+            WinHttpSendRequest(req, Some(&hdr[..hdr.len() - 1]), Some(body.as_ptr() as *const c_void), body.len() as u32, body.len() as u32, 0).map_err(|e| format!("send: {e}"))?;
+            WinHttpReceiveResponse(req, std::ptr::null_mut()).map_err(|e| format!("receive: {e}"))?;
+            let mut status = 0u32;
+            let mut len = 4u32;
+            let _ = WinHttpQueryHeaders(req, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, PCWSTR::null(), Some(&mut status as *mut u32 as *mut c_void), &mut len, std::ptr::null_mut());
+            let mut out = Vec::new();
+            let mut buf = vec![0u8; 16 << 10];
+            loop {
+                let mut got = 0u32;
+                WinHttpReadData(req, buf.as_mut_ptr() as *mut c_void, buf.len() as u32, &mut got).map_err(|e| format!("read: {e}"))?;
+                if got == 0 {
+                    break;
+                }
+                out.extend_from_slice(&buf[..got as usize]);
+                if out.len() > max_bytes {
+                    return Err("response too large".into());
+                }
+            }
+            Ok((status, out))
+        })();
+        if !req.is_null() {
+            let _ = WinHttpCloseHandle(req);
+        }
+        if !con.is_null() {
+            let _ = WinHttpCloseHandle(con);
+        }
+        let _ = WinHttpCloseHandle(ses);
+        out
+    }
+}
+
 fn split(url: &str) -> Option<(bool, String, u16, String)> {
     let (https, rest) = if let Some(r) = url.strip_prefix("https://") { (true, r) } else { (false, url.strip_prefix("http://")?) };
     let (hp, path) = match rest.find('/') {
