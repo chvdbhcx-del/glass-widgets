@@ -1,219 +1,163 @@
-<div align="center">
+<p align="right"><b>Русский</b> · <a href="README.en.md">English</a></p>
 
-# Glass Widgets
+<h1 align="center">Glass Widgets</h1>
 
-**Liquid-Glass desktop widgets for Windows 10/11: translucent cards that refract your wallpaper, drawn natively with Direct2D.**
+<p align="center"><b>Нативные виджеты рабочего стола в стиле «жидкого стекла» для Windows 10/11, без WebView и Electron.</b><br>
+Полупрозрачные карточки преломляют обои, в том числе живые. Рисуются на Direct2D, установщик около 1,3 МБ.</p>
 
-[![Release](https://img.shields.io/github/v/release/chvdbhcx-del/glass-widgets?color=3b82f6)](../../releases/latest)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4)
-![Rust](https://img.shields.io/badge/Rust-Direct2D-dea584)
-![No Electron](https://img.shields.io/badge/WebView%20%2F%20Electron-none-lightgrey)
+<p align="center">
+<a href="https://github.com/chvdbhcx-del/glass-widgets/releases/latest"><img src="https://img.shields.io/github/v/release/chvdbhcx-del/glass-widgets?label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&color=3b82f6&labelColor=3a3f47" alt="Версия"></a>
+<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078d4?labelColor=3a3f47" alt="Windows 10 и 11">
+<a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-6e7681?labelColor=3a3f47" alt="Лицензия MIT"></a>
+</p>
 
-![Glass Widgets on a wallpaper](docs/images/hero.png)
+<p align="center">
+<a href="#скачать"><b>Скачать: Windows</b></a>
+</p>
 
-[Project page](https://chvdbhcx-del.github.io/glass-widgets/) · [Download](../../releases/latest) · [Developer guide](NATIVE.md) · [Changelog](CHANGELOG.md)
+<p align="center">
+<a href="#возможности">Возможности</a> · <a href="#ограничения">Ограничения</a> · <a href="#лицензия">Лицензия</a>
+</p>
 
-</div>
+## Скачать
 
-*По-русски: нативные виджеты рабочего стола для Windows 10/11 в стиле «жидкого стекла»: полупрозрачные карточки с преломлением
-поверх обоев (в том числе живых). Без WebView и Electron, на Direct2D, установщик около 1,3 МБ.*
+| | Что | Файл | Версия |
+|---|---|---|---|
+| **Windows** | Windows 10/11 x64, установщик `GlassWidgets_<версия>_x64-setup.exe`, права администратора не нужны | [Скачать](https://github.com/chvdbhcx-del/glass-widgets/releases/latest) | ![версия](https://img.shields.io/github/v/release/chvdbhcx-del/glass-widgets?label=&color=3b82f6) |
 
-No WebView, no Electron: one transparent layered window, drawn on the GPU. The cards float above the wallpaper (an animated one too) and
-under your windows, like desktop widgets should.
+- **Windows** — установщик ставится на пользователя и может запускать Glass Widgets вместе с Windows. Установщик не подписан, поэтому SmartScreen может попросить подтверждение: «Подробнее» → «Выполнить в любом случае».
 
-## What's new in 0.5.12
+Старые сборки: [все релизы](https://github.com/chvdbhcx-del/glass-widgets/releases). Страница проекта: [chvdbhcx-del.github.io/glass-widgets](https://chvdbhcx-del.github.io/glass-widgets/). История изменений: [CHANGELOG](CHANGELOG.md).
 
-**Cards now open the matching Windows tool when you click them.**
+<p align="center"><img src="docs/images/hero.png" width="100%" alt="Glass Widgets на рабочем столе: стеклянные карточки поверх обоев"></p>
 
-![What a click opens](docs/images/clicks.png)
+<sub>Скриншоты в демо-режиме, данные выдуманные.</sub>
 
-Task Manager (System, Network, Processes), This PC (Disks), Alarms & Clock (Clock), the calendar app or Google Calendar (Calendar, Next event),
-a weather search for the shown city (Weather: the city name itself still changes the city), the Bluetooth settings (Batteries), and in Quick Actions the
-Sound / Display settings from the glyph next to each slider. Nothing opens in edit mode, while a card is dragged, or in previews.
-See the [changelog](CHANGELOG.md) for everything else (0.5.11: idle CPU with a video wallpaper fell from about 50 % to about 8 % of one core).
+## Кому это нужно
 
-## Highlights
+Тем, кто хочет собрать на рабочем столе Windows часы, календарь, погоду, показатели системы и заметки в одном аккуратном стеклянном виде. Виджеты рисуются нативно, без WebView и Electron, и мало нагружают компьютер. Живые обои при этом продолжают работать.
 
-- **Real glass.** Each card refracts and blurs the wallpaper behind it, with a chromatic fringe, a specular highlight that follows the light and a
-  soft materialise animation. Cards that touch merge into one liquid blob.
-- **Dark, light or automatic glass**, crisp Medeo Sans typography (bundled, SIL OFL), a hover light that follows the pointer.
-- **Live wallpapers work.** The glass reads the wallpaper window itself (Windows Graphics Capture), so it follows videos and animated wallpapers.
-- **Visible to screenshots and screen recorders**: the layer never captures itself.
-- **Light on resources.** About 8-9 % of one CPU core and about 145 MB of RAM with a video wallpaper (measured on 0.5.11 / 0.5.12). The desk sleeps by itself
-  while nobody can see it: session locked, monitors off, PC suspended, or every card fully covered by other windows.
-- **22 widgets** in S / M / L sizes on a snap grid, drag and drop, named layouts, several monitors.
-- **Private.** The network is used only by the widgets that need it; no telemetry (details [below](#privacy)).
+## Возможности
 
-| Edit mode and the widget gallery (`Ctrl+Alt+W`) | Light glass |
-| --- | --- |
-| ![Widget gallery](docs/images/gallery.png) | ![Light appearance](docs/images/light.png) |
+Карточки парят над обоями (в том числе анимированными) и под вашими окнами, как и должны вести себя виджеты рабочего стола. Это одно прозрачное слоистое окно, отрисованное на видеокарте.
 
-## Widgets
+| Настоящее стекло | Тёмное, светлое или авто | Живые обои |
+|---|---|---|
+| Каждая карточка преломляет и размывает обои за собой: хроматическая кайма, блик, следующий за светом, мягкое проявление. Касающиеся карточки сливаются в одну жидкую каплю | Тёмное, светлое или автоматическое стекло, чёткий шрифт Medeo Sans (встроен, SIL OFL), подсветка под указателем мыши | Стекло читает само окно обоев (Windows Graphics Capture), поэтому следует за видео и анимированными обоями |
 
-![More widgets](docs/images/widgets.png)
+| Видно на записи экрана | Экономный | Виджеты и раскладки |
+|---|---|---|
+| Слой не захватывает сам себя, поэтому карточки попадают в скриншоты и записи экрана | Около 8–9 % одного ядра и около 145 МБ ОЗУ с видеообоями. Рабочий стол засыпает, пока его никто не видит | Размеры S / M / L на сетке с привязкой, перетаскивание, именованные раскладки, несколько мониторов |
 
-| Widget | Shows | Click |
-| --- | --- | --- |
-| **Clock** | analog face; M adds the digital time and date; L adds world clocks | Alarms & Clock |
-| **World Clock** | city columns with mini analog clocks (light by day, dark by night) | city removes it, `+` adds one |
-| **Calendar** | month grid with today marked; L pages months with the chevrons | calendar app (Google Calendar if none is installed) |
-| **Next event** | upcoming events from a local `.ics` file or a calendar subscription link | calendar; `Ctrl`+click changes the source |
-| **Reminders** | tasks with due times | tick off, add new |
-| **Countdown** | days left to a date, with a progress ring | set date and title |
-| **Timer** | timer, stopwatch and Pomodoro | start / pause / reset |
-| **Music** | now playing from the Windows media controls, cover, prev / play / next | media buttons |
-| **Weather** | current weather, hourly and 5-day forecast (Open-Meteo) | city name: change city; the rest: weather search |
-| **Batteries** | this PC and Bluetooth devices as rings | Bluetooth settings |
-| **System** | CPU, RAM and GPU (NVIDIA, through NVML) with graphs | Task Manager |
-| **Disks** | used / free space of your drives | This PC |
-| **Network** | download / upload speed with sparklines | Task Manager |
-| **Processes** | the busiest programs by CPU or RAM | header: CPU / RAM; the rest: Task Manager |
-| **Notes** | sticky notes (stored locally in `notes.json`) | select, edit, add |
-| **Shortcuts** | launcher tiles for apps, folders and sites (sites with their own icons) | launch; `+` adds, right click removes |
-| **Clipboard** | history of copied text | row puts it back, right click forgets it |
-| **Photos** | slideshow of one folder | next photo, right click picks the folder |
-| **Rates** | currency pairs with sparklines | cycle pairs / edit the list |
-| **Crypto** | coin prices and 24 h change | cycle coins / edit the list |
-| **Quote of the Day** | a short saying from a built-in list (works offline) | next quote |
-| **Quick Actions** | volume and brightness sliders, Wi-Fi / Bluetooth / theme / mute, lock, sleep, restart, shut down (second click to confirm) | glyph left of the sliders opens Sound / Display settings |
-| **Agents** | Claude Code / Codex sessions from the Pill island hooks: project, working or waiting, count (reads `%APPDATA%\pill\agents`, read-only) | - |
-| **Tasks** | a plain checklist: open count and next task (S), up to 5 tasks with checkboxes (M); stored locally in `tasks.json` | `+` adds, click ticks, right click deletes |
-| **Ping** | round-trip time to 1.1.1.1, your gateway and hosts you add, with loss and a 60-sample sparkline (ICMP through the Windows API; a live card on the desk is the opt-in, previews send nothing) | `+` adds a host, right click removes one |
-| **Disk health** | Windows health verdict of each physical disk (worst first) with temperature, wear and power-on hours where Windows reports them (often "n/a" without administrator rights) | - |
-| **Downloads** | browser files still being written to your Downloads folder (`.crdownload`, `.part`, `.download`, growing `.tmp`) with size and speed; the folder is only listed, no file is opened | - |
+<p align="center"><img src="docs/images/grid-appearance.png" width="100%" alt="Режим правки и галерея виджетов, светлое стекло"></p>
 
-Cards snap to a grid, can be dragged, resized from the right-click menu and merge when they touch.
+<p align="center"><img src="docs/images/widgets.png" width="100%" alt="Другие виджеты на рабочем столе"></p>
 
-![Text prompt for adding a reminder](docs/images/dialogs.png)
+<sub>Скриншоты в демо-режиме, данные выдуманные.</sub>
 
-*Text prompts and context menus are drawn by the app itself in the same glass look.*
+**Виджеты.** Карточки привязываются к сетке, их можно перетаскивать, менять размер из контекстного меню (правый клик), и они сливаются, когда касаются друг друга. Клик по карточке открывает нужный инструмент Windows: Диспетчер задач, «Этот компьютер», «Будильники и часы», календарь, поиск погоды для показанного города, настройки Bluetooth, настройки звука и экрана. В режиме правки, во время перетаскивания и в предпросмотре ничего не открывается.
 
-## Glass Widgets Pro
+<p align="center"><img src="docs/images/clicks.png" width="100%" alt="Что открывает клик по карточке"></p>
 
-Most widgets are free. Seven are **Pro**: Agents, Processes, Crypto, Ping, Disk health, Downloads and Photos. In the gallery they are
-marked `PRO`; picking one without a key asks for it. Buy a key on [Gumroad](https://chvdbox.gumroad.com/l/widgets-pro) (one key
-also unlocks Pill Pro), then tray menu → *Enter Pro key…*. The key is checked once at `api.gumroad.com` (and re-checked every 30 days
-in the background; a network error never turns Pro off). Pro cards that are already on your desk keep working without a key.
-
-## Install
-
-Download `GlassWidgets_<version>_x64-setup.exe` from the [releases page](../../releases/latest) and run it. It installs per user (no
-administrator rights) and can start Glass Widgets with Windows. The installer is not code-signed, so SmartScreen may ask you to confirm.
+<sub>Скриншоты в демо-режиме, данные выдуманные.</sub>
 
 <details>
-<summary>winget (not available yet)</summary>
+<summary>Все виджеты (27)</summary>
 
-The package `chvdbhcx-del.GlassWidgets` has not been submitted to [winget-pkgs](https://github.com/microsoft/winget-pkgs) yet, and no pull request has been accepted,
-so `winget install` will not find it today. `pwsh tools\winget-manifest.ps1` prepares the three manifest files for the latest release (URL and
-SHA256 are read from the GitHub release, output goes to `dist\winget\<version>\`); submitting them is a manual pull request. Once it is accepted,
-this will work:
-
-```
-winget install chvdbhcx-del.GlassWidgets
-```
+| Виджет | Что показывает | Клик |
+|---|---|---|
+| **Часы** | аналоговый циферблат; в M добавляются цифровое время и дата, в L — мировые часы | «Будильники и часы» |
+| **Мировое время** | колонки городов с мини-часами (светлые днём, тёмные ночью) | город — убрать, «+» — добавить |
+| **Календарь** | сетка месяца с отмеченным сегодняшним днём; в L месяцы листаются стрелками | приложение «Календарь» (Google Календарь, если приложения нет) |
+| **Ближайшее событие** | предстоящие события из локального файла `.ics` или по ссылке на подписку на календарь | календарь; `Ctrl`+клик меняет источник |
+| **Напоминания** | задачи со сроками | отметить, добавить новую |
+| **Обратный отсчёт** | сколько дней осталось до даты, с кольцом прогресса | задать дату и название |
+| **Таймер** | таймер, секундомер и «помидор» (Pomodoro) | старт / пауза / сброс |
+| **Музыка** | что сейчас играет, по медиа-управлению Windows: обложка, назад / пуск / вперёд | кнопки управления |
+| **Погода** | текущая погода, почасовой прогноз и прогноз на 5 дней (Open-Meteo) | название города — сменить город, остальное — поиск погоды |
+| **Батареи** | этот компьютер и устройства Bluetooth в виде колец | настройки Bluetooth |
+| **Система** | ЦП, ОЗУ и GPU (NVIDIA, через NVML) с графиками | Диспетчер задач |
+| **Диски** | занятое и свободное место на дисках | «Этот компьютер» |
+| **Сеть** | скорость загрузки и отдачи с мини-графиками | Диспетчер задач |
+| **Процессы** | самые нагруженные программы по ЦП или ОЗУ | заголовок — ЦП / ОЗУ, остальное — Диспетчер задач |
+| **Заметки** | стикеры, хранятся локально | выбрать, изменить, добавить |
+| **Ярлыки** | плитки запуска программ, папок и сайтов (у сайтов свои значки) | запуск; «+» добавляет, правый клик убирает |
+| **Буфер обмена** | история скопированного текста | строка возвращает текст в буфер, правый клик — забыть |
+| **Фото** | слайд-шоу из одной папки | следующее фото, правый клик — выбрать папку |
+| **Курсы валют** | пары валют с мини-графиками | переключить пары / изменить список |
+| **Крипто** | цены монет и изменение за 24 часа | переключить монеты / изменить список |
+| **Цитата дня** | короткое изречение из встроенного списка (работает без сети) | следующая цитата |
+| **Быстрые действия** | ползунки громкости и яркости, Wi-Fi / Bluetooth / тема / отключение звука, блокировка, сон, перезагрузка, выключение (для подтверждения нужен второй клик) | значок слева от ползунков открывает настройки звука / экрана |
+| **Агенты** | сессии Claude Code / Codex из хуков острова Pill: проект, работает или ждёт, количество (данные Pill только читаются) | — |
+| **Задачи** | простой список дел: число открытых и следующая задача (S), до 5 задач с флажками (M); хранится локально | «+» добавляет, клик отмечает, правый клик удаляет |
+| **Пинг** | время отклика 1.1.1.1, вашего шлюза и добавленных узлов, с потерями и мини-графиком на 60 замеров (ICMP через API Windows; опрос идёт только у живой карточки на рабочем столе, предпросмотр ничего не отправляет) | «+» добавляет узел, правый клик убирает |
+| **Состояние дисков** | вердикт Windows о состоянии каждого физического диска (худшие сверху), температура, износ и наработка там, где Windows их отдаёт (без прав администратора часто «н/д») | — |
+| **Загрузки** | файлы, которые браузер ещё дописывает в папку «Загрузки» (`.crdownload`, `.part`, `.download`, растущий `.tmp`), с размером и скоростью; папка только просматривается, файлы не открываются | — |
 
 </details>
 
-## Hotkeys
+<details>
+<summary>Горячие клавиши</summary>
 
-| Keys | Action |
-| --- | --- |
-| `Ctrl+Alt+G` | settings panel |
-| `Ctrl+Alt+W` | edit mode: gallery to add widgets, resize, remove |
-| `Ctrl+Alt+Q` | quit (if another program already owns this combination, close the process from Task Manager) |
+| Клавиши | Действие |
+|---|---|
+| `Ctrl+Alt+G` | панель настроек |
+| `Ctrl+Alt+W` | режим правки: галерея для добавления виджетов, изменение размера, удаление |
+| `Ctrl+Alt+Q` | выход (если эту комбинацию уже занимает другая программа, закройте процесс через Диспетчер задач) |
 
-The same actions are in the tray icon menu.
+Те же действия есть в меню значка в трее.
 
-## Tray icon and settings panel
+</details>
 
-Glass Widgets lives in the notification area (Windows 11 may keep it under the `^` chevron: drag it out to pin it). Left click opens
-the settings panel; right click shows a menu: **Settings**, **Edit Widgets**, **Hide / Show Widgets**, **Layouts**, **Scenes**, **Monitor**, **Language**, **Start with Windows**, **Quit**.
+**Значок в трее.** Glass Widgets живёт в области уведомлений (в Windows 11 значок может прятаться под стрелкой `^`: вытащите его оттуда, чтобы закрепить). Левый клик открывает панель настроек, правый показывает меню: «Настройки», «Изменить виджеты», «Скрыть / показать виджеты», «Раскладки», «Сцены», «Монитор», «Язык», «Запускать вместе с Windows», «Выход».
 
-**Layouts** keeps named desks (cards and glass look): pick one to switch (the desk you leave is saved back into the layout that was active, so nothing is lost), *Save current layout as...* names the current desk, *Delete current layout* forgets the active name (the desk stays).
+**Раскладки** хранят именованные рабочие столы (карточки и вид стекла). Выберите раскладку, чтобы переключиться: стол, который вы покидаете, сохраняется в ту раскладку, что была активна, так что ничего не теряется. «Сохранить текущую раскладку как…» даёт имя текущему столу, «Удалить текущую раскладку» забывает активное имя (сам стол остаётся).
 
-![Settings panel](docs/images/settings.png)
+**Панель настроек.** Ползунки меняют вид виджетов сразу: количество стекла, размытие, преломление, хроматическая кайма, насыщенность, яркость, матовость, блики, свечение, скругление углов и размер карточек. Там же переключаются тёмное, светлое и автоматическое стекло, затемнение, живое или простое стекло (без захвата обоев, это самое лёгкое), запуск вместе с Windows, монитор, на котором живёт рабочий стол, и акцентный цвет (синий или взятый из обоев) для заголовков карточек, кнопок и рамок фокуса панелей. «Сбросить вид» возвращает всё к значениям по умолчанию.
 
-The panel has sliders that change the look of the widgets live: glass amount, blur, refraction, chromatic fringe, saturation, brightness,
-frosting, highlights, glow, corner roundness and card size. It also switches dark / light / auto glass, dimming, live or plain glass,
-autostart, the monitor the desk lives on and the accent colour (blue, or taken from the wallpaper) of card titles and of the panels' own buttons and focus rings. "Reset look" brings everything back to the defaults.
+<p align="center"><img src="docs/images/settings.png" width="100%" alt="Панель настроек"></p>
 
-**Language.** The interface (widgets, gallery, panels, menus, the installer) speaks English and Russian. *Language* in the settings panel and in the tray menu is **Auto** (Russian when Windows is displayed in Russian, English otherwise), **Русский** or **English**; the change applies at once, no restart. Your own text (notes, reminders, shortcut names, city) is never translated. Drag the panel (or the gallery) by an empty spot: it remembers
-where you left it. The sliders also work from the keyboard (`Up` / `Down` / `Tab` pick one, `Left` / `Right` change it by 1 %, with
-`Shift` by 10 %, `Home` / `End` jump, `Backspace` resets it) and with the mouse wheel.
+<p align="center"><img src="docs/images/dialogs.png" width="100%" alt="Окно ввода текста для нового напоминания"></p>
 
-**Updates.** "Check for updates" asks GitHub once for the latest release. If a newer version exists you get **Update now** and
-**Release page** (opens the page in your browser). "Update now" downloads the installer of that release (HTTPS, from github.com only,
-at most 20 MB) into `%TEMP%\GlassWidgets-update`, checks its SHA-256 against the checksum GitHub publishes for the file, and only if it matches runs it
-silently (`/S`): the installer closes Glass Widgets, replaces it and starts the new version again. If the checksum is missing or does not match,
-the file is deleted and nothing is run. Nothing is downloaded or installed unless you press the button. "Check for updates on start"
-(off by default) only does the check, silently, and shows a small notice if a newer version exists.
+<sub>Скриншоты в демо-режиме, данные выдуманные.</sub>
 
-## Performance
+Окна ввода и контекстные меню рисует само приложение в том же стеклянном виде.
 
-Measured on a desktop with a video wallpaper:
+**Язык.** Интерфейс (виджеты, галерея, панели, меню, установщик) говорит по-русски и по-английски. «Язык» в панели настроек и в меню трея: «Авто» (по-русски, если Windows на русском, иначе по-английски), «Русский» или «English». Переключение действует сразу, без перезапуска. Ваши собственные тексты (заметки, напоминания, названия ярлыков, город) не переводятся.
 
-| | |
-| --- | --- |
-| CPU | about 8-9 % of one core (0.5.11 fixed a leak of short-lived threads that had cost about 50 %) |
-| RAM | about 145 MB, flat over time |
-| Autopause | the capture and the live glass stop while the session is locked, the monitors are off, the PC suspends, or other windows cover every card completely (a partly visible card keeps everything running); everything resumes at once. `MSWIDGETS_NO_AUTOPAUSE=1` turns the new reasons off |
-| Still wallpaper | the capture backs off from 15 fps to 2 fps while the wallpaper under the cards does not change |
+**Панели и ползунки.** Панель или галерею можно перетащить за пустое место, положение запоминается. Ползунки работают и с клавиатуры: `Вверх` / `Вниз` / `Tab` выбирают ползунок, `Влево` / `Вправо` меняют значение на 1 %, с `Shift` — на 10 %, `Home` / `End` переходят к краям, `Backspace` сбрасывает значение. Работает и колесо мыши.
 
-`captureFps` and `widgetsGlassMode: "plain"` (no wallpaper capture at all) trade some of the effect for even less work, see below.
+**Обновления.** «Проверить обновления» один раз спрашивает GitHub о последнем выпуске. Обновления ставятся только по вашей кнопке и проверяются по контрольной сумме.
 
-## Privacy
+**Glass Widgets Pro.** Большинство виджетов бесплатны. Семь относятся к Pro: «Агенты», «Процессы», «Крипто», «Пинг», «Состояние дисков», «Загрузки» и «Фото». В галерее они помечены `PRO`, при выборе без ключа программа попросит ключ. Ключ продаётся на [Gumroad](https://chvdbox.gumroad.com/l/widgets-pro) (один ключ открывает и Pill Pro), вводится через меню трея → «Ввести Pro-ключ…». Ключ проверяется один раз на `api.gumroad.com` и затем перепроверяется раз в 30 дней в фоне; ошибка сети никогда не выключает Pro. Pro-карточки, которые уже стоят на рабочем столе, продолжают работать и без ключа.
 
-- No telemetry, no accounts.
-- The network is used only by the widgets that need it: **Weather** (Open-Meteo; without a city set, one lookup of your approximate position by IP through ipwho.is),
-  **Rates** and **Crypto** (open.er-api.com, CoinGecko), **Shortcuts** (the icon of a site tile), **Next event** (only when you give it a calendar link). **Quote of the Day** and
-  everything else work offline. A card that is only a gallery preview never connects: previews use built-in sample data.
-- The update check runs only when you press "Check for updates" or turn on `checkUpdates` (off by default); an installer is downloaded only after you press "Update now".
-- The equalizer of the **Music** card (M) analyses the system output audio locally, only while the card is on screen and playing; the sound is never stored or sent (turn it off with `"eq_audio": false` in the card's `cfg`).
-- A Pro license key is sent only to `api.gumroad.com`, when you enter it and once every 30 days after that.
-- Everything is stored locally in `%APPDATA%\macshell\`.
+**Производительность.** Замеры на настольном ПК с видеообоями:
 
-## Settings file
+| Показатель | Значение |
+|---|---|
+| ЦП | около 8–9 % одного ядра |
+| ОЗУ | около 145 МБ, не растёт со временем |
+| Автопауза | захват и живое стекло останавливаются, когда сессия заблокирована, мониторы выключены, ПК уходит в сон или другие окна полностью закрывают все карточки (хоть чуть-чуть видная карточка оставляет всё включённым); потом всё возобновляется сразу |
+| Неподвижные обои | пока обои под карточками не меняются, захват снижает частоту с 15 до 2 кадров в секунду |
 
-Everything lives in `%APPDATA%\macshell\config.json` (written by the edit mode; you rarely need to touch it):
+## Ограничения
 
-| Key | Values |
-| --- | --- |
-| `widgetsLayout` | list of cards: `type`, `size` (`s` `m` `l`), `col`, `row`, `cfg` (per-widget settings) |
-| `widgetsMonitor` | the monitor the desk lives on: `primary` (default), `cursor` (the one under the mouse at start), a number (1 = primary, then left to right) or a device name such as `\.\DISPLAY2` (what the settings panel / tray menu store). A monitor that is gone falls back to the primary one and the desk returns when it is plugged in again |
-| `monitorLayouts` | the cards of every non-primary monitor: `{ "\.\DISPLAY2": [ ...like widgetsLayout... ] }` (`widgetsLayout` stays the primary monitor's layout; `monitorProfiles` holds the checked profile per monitor; look, panels and the rest are shared) |
-| `widgetsGlassMode` | anything but `plain` = live wallpaper behind the glass; `plain` = no capture, cheapest |
-| `widgetsAppearance` | `dark` (default), `light` or `auto` (follows the brightness under each card) |
-| `widgetsDim` | `auto` (default), `never`, `always` |
-| `widgetsGlass` | glass amount, `0`..`1` (default `0.5`) |
-| `widgetsLook` | the other sliders of the settings panel (only the changed ones) |
-| `widgetsPanels` | where the gallery / settings panel were dragged: `{"gallery":[dx,dy],"settings":[dx,dy]}` (only non-zero ones) |
-| `captureFps` | wallpaper capture rate: `auto` (default: up to 15 fps, backing off to 2 fps while the wallpaper under the cards is still, back to full rate on the first change) or a number `1`..`30` for a fixed rate |
-| `lang` | interface language: `auto` (default; Russian on a Russian Windows, English otherwise), `ru` or `en` |
-| `checkUpdates` | `true` = one silent update check at start (default `false`) |
-| `accentMode` | `blue` (default) or `wallpaper` (the dominant hue of the desktop wallpaper, re-read when the wallpaper changes) |
-| `profiles`, `activeProfile` | saved layouts: `{ name: { items: [...], look: {...} } }` and the checked one (the Layouts submenu of the tray) |
+<details>
+<summary>Что важно знать до начала работы</summary>
 
-**Next event.** The card's `ics` setting is a path to an `.ics` file or a subscription link (`https://...` or `webcal://...`, e.g. the "secret address in iCal
-format" of a Google / iCloud / Outlook calendar). A link is fetched only while the card is on the desktop (never in the gallery preview), at most every 30 min,
-at most 2 MB, 15 s timeout; the last good copy is kept in `%APPDATA%\macshell\cache\nextevent-<hash>.ics`, so the card also works offline. Only `https` is
-accepted (`webcal` is rewritten to it); user:password@ forms, `localhost`, `*.local` and private / loopback / link-local addresses are refused. The link is never
-written to any log (only its host), because it usually contains a secret token.
+- **Приватность:** без телеметрии и без учётных записей. Всё хранится локально.
+- **Сеть** нужна только тем виджетам, которым она необходима: «Погода» (Open-Meteo; если город не задан, один раз определяется примерное положение по IP через ipwho.is), «Курсы валют» и «Крипто» (open.er-api.com, CoinGecko), «Ярлыки» (значок плитки сайта), «Ближайшее событие» (только если вы дали ссылку на календарь). «Цитата дня» и всё остальное работают без сети. Карточка, которая просто стоит в галерее, никуда не подключается: предпросмотр использует встроенные примерные данные.
+- **Ссылка на календарь** загружается, только пока карточка стоит на рабочем столе (в галерее никогда), не чаще раза в 30 минут, не больше 2 МБ, с тайм-аутом 15 секунд. Последняя удачная копия хранится локально, поэтому карточка работает и без сети. Принимается только `https` (`webcal` переписывается в него); формы `user:password@`, `localhost`, `*.local` и частные, петлевые и link-local адреса отклоняются. Ссылка нигде не пишется в журналы (только её хост), потому что обычно содержит секретный токен.
+- **Проверка обновлений** идёт только когда вы нажимаете «Проверить обновления» или включили проверку при запуске (по умолчанию выключена). Установщик скачивается только после нажатия «Обновить сейчас».
+- **Эквалайзер** карточки «Музыка» (M) анализирует звук системного вывода локально, только пока карточка на экране и играет музыка. Звук нигде не сохраняется и не отправляется; эквалайзер можно отключить.
+- **Pro-ключ** отправляется только на `api.gumroad.com`: при вводе и затем раз в 30 дней.
+- **Без прав администратора** «Состояние дисков» часто показывает «н/д» вместо температуры, износа и наработки: Windows отдаёт их не всегда. Сам Glass Widgets права администратора не требует.
+- **Установщик не подписан**, поэтому SmartScreen может попросить подтверждение.
+- **Видеокарта:** данные GPU в карточке «Система» берутся только у NVIDIA (через NVML).
+- **Платформа:** только Windows 10/11 x64.
 
-Advanced knobs are environment variables, for example `MSW_CAPTURE=gdi|dxgi` (older capture paths) and `MSW_TEXT_GAMMA`.
+</details>
 
-## Build from source
+## Лицензия
 
-Needs Rust (stable, MSVC toolchain) on Windows.
-
-```
-cargo build --release          # target\release\mswidgets.exe
-pwsh tools\release.ps1 -NoPublish   # also builds the installer into dist\ (needs NSIS: makensis.exe)
-```
-
-Developer guide, widget API and the headless render/test tools (this is how the screenshots above are made, without touching a real desktop) are in [NATIVE.md](NATIVE.md).
-A widget is one file in `src/widgets/`. `mswidgets --calib` fits the glass against reference screenshots; those are not included in the repository.
-
-## License
-
-MIT, see [LICENSE](LICENSE). This is an independent clean-room implementation and is not affiliated with or endorsed by Apple.
+MIT, см. [LICENSE](LICENSE). Это независимая clean-room реализация, не связанная с Apple и не одобренная Apple.
